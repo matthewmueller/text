@@ -22,14 +22,23 @@ go get -u github.com/matthewmueller/text
 | `text.Pascal(str)`   | test string     | TestString       | PascalCase      |
 | `text.Snake(str)`    | Test String     | Test_String      | snake_case      |
 | `text.Slug(str)`     | TestString1_2_3 | Test-String1-2-3 | slug-case       |
-| `text.Title(str)`    | TestString1_2_3 | Test-String1-2-3 | slug-case       |
 | `text.Dot(str)`      | Test String     | Test.String      | dot.case        |
+| `text.Path(str)`     | Test String     | Test/String      | path/case       |
 | `text.Short(str)`    | Test String     | TS               | sc (short case) |
-| `text.Slim(str)`     | My-Entrée       | MyEntrées        | slimcase        |
+| `text.Slim(str)`     | My-Entrée       | MyEntrée         | slimcase        |
 | `text.Singular(str)` | My-Entrées      | My-Entrée        | singular        |
 | `text.Plural(str)`   | My-Entrée       | My-Entrées       | plurals         |
 
 [Need another utility? Open a pull request!](https://github.com/matthewmueller/text/pulls)
+
+## Chainable strings
+
+`text.String` wraps a string with chainable methods for use in templates or pipelines:
+
+```go
+out := text.String("test string").Title().Slug().String()
+// "Test-String"
+```
 
 ## Thanks
 

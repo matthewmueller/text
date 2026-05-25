@@ -1,5 +1,9 @@
 # 0.0.1 / 2026-05-25
 
+- add chainable text.String helpers
+- use Unicode-aware title casing
+- optimize Space trimming
+- switch tests to matryer/is
 - move go tidy into tests
 - add a changelog and modernize
 - add a few more passing tests
