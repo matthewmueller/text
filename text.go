@@ -5,6 +5,8 @@ import (
 	"unicode"
 
 	"github.com/gedex/inflector"
+	"golang.org/x/text/cases"
+	"golang.org/x/text/language"
 )
 
 // Space case (e.g. Space case)
@@ -85,8 +87,9 @@ var Upper = strings.ToUpper
 // Title case (e.g. Title Case)
 func Title(s string) string {
 	a := strings.Split(Lower(Space(s)), " ")
+	title := cases.Title(language.Und)
 	for i := range a {
-		a[i] = strings.Title(a[i])
+		a[i] = title.String(a[i])
 	}
 	return strings.Join(a, " ")
 }
@@ -94,11 +97,12 @@ func Title(s string) string {
 // Camel case (e.g. camelCase)
 func Camel(s string) string {
 	a := strings.Split(Lower(Space(s)), " ")
+	title := cases.Title(language.Und)
 	for i := range a {
 		if i == 0 {
 			continue
 		}
-		a[i] = strings.Title(a[i])
+		a[i] = title.String(a[i])
 	}
 	return strings.Join(a, "")
 }
@@ -106,8 +110,9 @@ func Camel(s string) string {
 // Pascal case (e.g. PascalCase)
 func Pascal(s string) string {
 	a := strings.Split(Lower(Space(s)), " ")
+	title := cases.Title(language.Und)
 	for i := range a {
-		a[i] = strings.Title(a[i])
+		a[i] = title.String(a[i])
 	}
 	return strings.Join(a, "")
 }
