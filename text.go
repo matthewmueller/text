@@ -123,14 +123,14 @@ func Path(s string) string {
 // Short case (e.g. sc)
 func Short(s string) string {
 	a := strings.Split(Space(s), " ")
-	o := ""
+	var o strings.Builder
 	for _, w := range a {
 		if len(w) == 0 {
 			continue
 		}
-		o += string(w[0])
+		o.WriteString(string(w[0]))
 	}
-	return o
+	return o.String()
 }
 
 // Slim case (e.g. Slimcase)
