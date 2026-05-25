@@ -10,7 +10,21 @@ import (
 // Space case (e.g. Space case)
 func Space(s string) string {
 	in := []rune(s)
-	out := []rune{}
+	var out strings.Builder
+	start := -1
+	end := 0
+
+	write := func(r rune) {
+		if !unicode.IsSpace(r) {
+			if start == -1 {
+				start = out.Len()
+			}
+			out.WriteRune(r)
+			end = out.Len()
+			return
+		}
+		out.WriteRune(r)
+	}
 
 	for i := 0; i < len(in); i++ {
 		r := in[i]
@@ -22,42 +36,44 @@ func Space(s string) string {
 
 		// camelCase -> camel case
 		if i >= 1 && unicode.IsUpper(r) && unicode.IsLower(in[i-1]) {
-			out = append(out, ' ')
-			out = append(out, r)
+			write(' ')
+			write(r)
 			continue
 		}
 
 		// 123Case -> 123 case
 		if i >= 1 && unicode.IsUpper(r) && unicode.IsDigit(in[i-1]) {
-			out = append(out, ' ')
-			out = append(out, r)
+			write(' ')
+			write(r)
 			continue
 		}
 
 		// CAMELCase -> camel case
 		if i >= 1 && i < len(in)-1 && unicode.IsUpper(in[i-1]) && unicode.IsUpper(r) && unicode.IsLower(in[i+1]) {
-			out = append(out, ' ')
-			out = append(out, r)
+			write(' ')
+			write(r)
 			continue
 		}
 
 		// letters to lowercase
 		if unicode.IsLetter(r) || unicode.IsDigit(r) {
-			out = append(out, r)
+			write(r)
 			continue
 		}
 
 		// punctuation and spaces get trimmed into a single space
 		if unicode.IsPunct(r) || unicode.IsSpace(r) || unicode.IsSymbol(r) {
 			if i >= 1 && !unicode.IsPunct(in[i-1]) && !unicode.IsSpace(in[i-1]) && !unicode.IsSymbol(in[i-1]) {
-				out = append(out, ' ')
+				write(' ')
 				continue
 			}
 		}
 	}
 
-	// TODO: can we trim without going back through the string again?
-	return strings.TrimSpace(string(out))
+	if start == -1 {
+		return ""
+	}
+	return out.String()[start:end]
 }
 
 // Lower case is just an alias to strings.ToLower
