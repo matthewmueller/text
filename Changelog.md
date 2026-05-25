@@ -1,3 +1,10 @@
+# 0.1.0 / 2026-05-25
+
+- update license and docs
+- add a `text.String` chainable API for better templating
+- modernized tests
+- more performant `text.Space` function
+
 # 0.0.1 / 2026-05-25
 
 - add chainable text.String helpers
